@@ -94,8 +94,6 @@ Countries are placed by their 2016–2020 average **child stunting rate** (need)
 
 13 countries, mostly high-income, have no stunting survey data for 2016–2020, so they appear in the other dashboards but not in the matrix.
 
-**Known issue (fix in progress):** Congo DRC is classified as Critical Opportunity but does not yet appear on the published matrix. During validation I found the GDP source file held data for the Republic of the Congo (COG) instead of the Democratic Republic of the Congo (COD), so the country failed to join. The corrected [`GDP_Data_Cleaned.xlsx`](./data/GDP_Data_Cleaned.xlsx) is in this repo and will be applied in the next dashboard update.
-
 The index and the matrix answer different questions. Senegal ranks #2 on the Opportunity Index because of its large dairy gap, but sits in Sustainable Transition because its stunting rate (about 18%) is below the 25% need threshold.
 
 **Recommended phasing:** Nutrition Focus markets first, then Critical Opportunity markets once partnerships and local capacity are in place.
