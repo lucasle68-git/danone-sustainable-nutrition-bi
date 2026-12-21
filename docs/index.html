@@ -58,6 +58,29 @@
   ul.points { padding-left: 20px; margin: 16px 0 0; }
   ul.points li { margin-bottom: 8px; }
   code { background: #EAF2EE; padding: 1px 6px; border-radius: 4px; font-size: 14px; }
+  .story { background: var(--navy); color: #E6EFEA; padding: 56px 0 24px; margin-top: 44px; }
+  .story h2 { color: #fff; font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 10px; }
+  .story-eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 13px; color: #9CC9B7; margin: 0 0 6px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .story-arc { margin: 0 0 8px; color: #9CC9B7; font-size: 15px; }
+  .story-arc span { color: #fff; font-weight: 600; }
+  .story-row { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: start; padding: 40px 0; border-top: 1px solid rgba(255,255,255,.15); }
+  .story-row:first-of-type { margin-top: 24px; }
+  .story-tag { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: #9CC9B7; margin: 0 0 4px; }
+  .story-text h3 { color: #fff; font-size: 24px; line-height: 1.25; margin: 0 0 12px; }
+  .story-text p { margin: 0 0 14px; line-height: 1.7; }
+  .insights { list-style: none; padding: 0; margin: 0 0 14px; }
+  .insights li { position: relative; padding: 0 0 10px 20px; font-size: 15px; line-height: 1.6; }
+  .insights li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: #5FBF98; }
+  .insights b { color: #fff; }
+  .story-text p.next { color: #9CC9B7; font-style: italic; font-size: 15px; margin: 4px 0 0; }
+  .story-fig { margin: 0; border: 1px solid rgba(255,255,255,.2); background: #fff; position: sticky; top: 20px; }
+  .story-fig img { display: block; width: 100%; height: auto; }
+  .story-fig figcaption { background: var(--navy); color: #E6EFEA; border-top: 1px solid rgba(255,255,255,.2); padding: 12px 16px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .story-fig a:hover img { opacity: .92; }
+  @media (max-width: 860px) {
+    .story-row { grid-template-columns: 1fr; gap: 20px; }
+    .story-fig { position: static; }
+  }
   footer { margin-top: 48px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
   @media (max-width: 720px) {
     .stats { grid-template-columns: repeat(2, 1fr); }
@@ -108,52 +131,118 @@
     <p class="note">Not loading? <a href="https://public.tableau.com/app/profile/lucas.le1261/viz/SustainableNutritionMarketIntelligenceDanoneCaseStudy/1_ExecutiveSummary">Open it on Tableau Public</a>.</p>
   </section>
 
-  <section>
-    <h2>Six dashboards, one argument</h2>
-    <p class="sub">The story moves from <i>where to look</i>, to <i>why these markets</i>, to <i>how to prioritise</i>.</p>
-
-    <article class="page">
-      <p class="tag">1 of 6 · Where should we look?</p>
-      <h3>Tanzania, Senegal and Bangladesh top the Opportunity Index</h3>
-      <p>The executive summary maps the primary KPI across all 35 countries, with KPI cards for the two SDG goals and the top 10 markets ranked.</p>
-      <div class="shot"><img src="images/01_executive_summary.png" alt="Executive summary: Opportunity Index map, KPI cards and top 10 markets" loading="lazy"></div>
+  </div>
+  <section class="story">
+    <div class="wrap">
+      <p class="story-eyebrow">Inside the report</p>
+      <h2>Six pages, one story</h2>
+      <p class="story-arc"><span>Where to look</span> → <span>Why these markets</span> → <span>The constraint</span> → <span>The plan</span></p>
+    <article class="story-row">
+      <div class="story-text">
+        <p class="story-tag">1 of 6 · Executive Summary</p>
+        <h3>Where should we look?</h3>
+        <p>The dashboard opens with one score per country: the Sustainable Nutrition Opportunity Index. It blends three things Danone cares about: how severe malnutrition is (45%), how much room there is to grow dairy (30%) and how stable the economy is (25%). The darker the country on the map, the stronger the case. The answer is visible at once: East Africa and South Asia stand out.</p>
+        <ul class="insights">
+          <li><b>Tanzania (53.6), Senegal (52.9) and Bangladesh (52.5)</b> top the index.</li>
+          <li>Child stunting averages <b>21%</b> across the sample, more than four times the WHO's 5% threshold.</li>
+        </ul>
+        <p class="next">→ A high score raises the obvious question: why these markets? Pages 2 to 4 answer it.</p>
+      </div>
+      <figure class="story-fig">
+        <a href="images/01_executive_summary.png" target="_blank" rel="noopener"><img src="images/01_executive_summary.png" alt="Executive summary: Opportunity Index map, KPI cards and top 10 markets" loading="lazy"></a>
+        <figcaption>Executive Summary</figcaption>
+      </figure>
     </article>
-
-    <article class="page risk">
-      <p class="tag">2 of 6 · How severe is the need?</p>
-      <h3>Where hunger is worst, it is still getting worse</h3>
-      <p>Undernourishment in Congo DRC rose from 39.9% to 41.7% between 2016 and 2019. Boys are more often stunted in most countries (Nigeria +6.3 pp, Ethiopia +6.2 pp), but Vietnam and Malaysia show the reverse, which points to cultural rather than biological drivers.</p>
-      <div class="shot"><img src="images/02_nutrition_crisis.png" alt="Nutrition crisis: malnutrition ranking, undernourishment trend, gender gap in stunting, GDP vs stunting" loading="lazy"></div>
+    <article class="story-row">
+      <div class="story-text">
+        <p class="story-tag">2 of 6 · Nutrition Crisis</p>
+        <h3>How severe is the need?</h3>
+        <p>Need is concentrated in Sub-Saharan Africa and South Asia, and in the most fragile states it is getting worse, not better. The page also shows that hunger is not simply a question of how rich a country is, or how much food it has.</p>
+        <ul class="insights">
+          <li><b>Congo DRC (16.9), Nigeria (15.2) and Tanzania (14.4)</b> score worst on the Malnutrition Severity Index.</li>
+          <li>Between 2016 and 2019, undernourishment <b>rose</b> in Congo DRC (39.9% → 41.7%), Ethiopia (13.8% → 16.2%) and Nigeria (9.4% → 14.6%), while Bangladesh, the Philippines and Senegal improved slightly.</li>
+          <li>Boys are more often stunted in most countries (Nigeria +6.3 pp, Ethiopia +6.2 pp), but not in Vietnam or Malaysia, which points to how food is shared at home rather than to biology.</li>
+          <li>Pakistan, India and Colombia drink over 100 kg of milk per person a year yet still have high stunting. The problem is getting nutrition to children, not producing it.</li>
+        </ul>
+        <p class="next">→ So Danone's edge is distribution and nutrition innovation, not farming. Page 3 sizes that gap.</p>
+      </div>
+      <figure class="story-fig">
+        <a href="images/02_nutrition_crisis.png" target="_blank" rel="noopener"><img src="images/02_nutrition_crisis.png" alt="Nutrition crisis: malnutrition ranking, undernourishment trend, gender gap in stunting, GDP vs stunting" loading="lazy"></a>
+        <figcaption>Nutrition Crisis</figcaption>
+      </figure>
     </article>
-
-    <article class="page">
-      <p class="tag">3 of 6 · How big is the market gap?</p>
-      <h3>Supply is not the problem everywhere: the distribution paradox</h3>
-      <p>Pakistan and Colombia each consume over 100 kg of dairy per person per year, yet 38% of Pakistan's under-fives are stunted. Where supply already exists, the gap is distribution and fortification, not production, which changes the entry strategy.</p>
-      <div class="shot"><img src="images/03_dairy_protein.png" alt="Dairy and protein gaps: consumption map, production vs consumption, opportunity sizing" loading="lazy"></div>
+    <article class="story-row">
+      <div class="story-text">
+        <p class="story-tag">3 of 6 · Dairy &amp; Protein Gaps</p>
+        <h3>How big is the gap Danone could fill?</h3>
+        <p>Where people drink little milk, they also get little protein from dairy. Plotting stunting against consumption shows where a fortified dairy product would do the most good, and where the market is ready to grow.</p>
+        <ul class="insights">
+          <li>Dairy protein supply is just <b>1.4 g a day in Indonesia</b> and <b>3.0 g in Ethiopia</b>, against a sample average of 10.9 g.</li>
+          <li>The "golden quadrant" of high stunting and low consumption: <b>Nigeria, Tanzania, the Philippines and Vietnam</b>.</li>
+          <li>India and Pakistan produce plenty of milk, but domestic consumption stays low: a distribution bottleneck, not a supply shortage.</li>
+          <li>China is a different opportunity: stunting is only about 5%, but consumption of about 145 kg and a protein gap point to middle-class growth.</li>
+        </ul>
+        <p class="next">→ Demand is there. Page 4 asks whether local supply chains can deliver it.</p>
+      </div>
+      <figure class="story-fig">
+        <a href="images/03_dairy_protein.png" target="_blank" rel="noopener"><img src="images/03_dairy_protein.png" alt="Dairy and protein gaps: consumption map, production vs consumption, opportunity sizing" loading="lazy"></a>
+        <figcaption>Dairy &amp; Protein Gaps</figcaption>
+      </figure>
     </article>
-
-    <article class="page">
-      <p class="tag">4 of 6 · Can supply chains support entry?</p>
-      <h3>Farm productivity alone should not decide where to go</h3>
-      <p>Turkey has only moderate agricultural productivity but child stunting of 6%, helped by social assistance programmes. Agricultural capacity is a supporting factor, not a selection rule.</p>
-      <div class="shot"><img src="images/04_agricultural_capacity.png" alt="Agricultural capacity: cereal yield vs value added per worker" loading="lazy"></div>
+    <article class="story-row">
+      <div class="story-text">
+        <p class="story-tag">4 of 6 · Agricultural Capacity</p>
+        <h3>Can local supply chains support entry?</h3>
+        <p>Strong farms make entry easier, but the data shows they are not what protects children. Countries with weak farming but strong social programmes keep stunting low, while some productive countries do not.</p>
+        <ul class="insights">
+          <li>The Agricultural Productivity Index ranges from <b>30.3 in the UAE to 0.8 in Congo DRC</b>, a 40-fold gap.</li>
+          <li>Turkey and Brazil have weak productivity but low stunting, thanks to social protection such as Brazil's Bolsa Família and school feeding. India scores higher (3.1) yet stunting stays high.</li>
+          <li>This splits markets in two: <b>infrastructure-ready</b> (India, Pakistan, Vietnam) can scale through existing supply chains; <b>build-from-scratch</b> (Congo DRC, Tanzania, Senegal) need patient partnerships with smallholder farmers.</li>
+        </ul>
+        <p class="next">→ Need and capacity are only half the picture. Page 5 adds the constraint: will growth last?</p>
+      </div>
+      <figure class="story-fig">
+        <a href="images/04_agricultural_capacity.png" target="_blank" rel="noopener"><img src="images/04_agricultural_capacity.png" alt="Agricultural capacity: cereal yield vs value added per worker" loading="lazy"></a>
+        <figcaption>Agricultural Capacity</figcaption>
+      </figure>
     </article>
-
-    <article class="page">
-      <p class="tag">5 of 6 · Is the economy's growth sustainable?</p>
-      <h3>The markets in greatest need are also the most resource-dependent</h3>
-      <p>Congo DRC, Ethiopia and Nigeria carry both the highest need and the highest resource dependency. Bangladesh stands out: 29% stunting, resource rents under 1% of GDP and strongly positive adjusted net savings.</p>
-      <div class="shot"><img src="images/05_resource_sustainability.png" alt="Resource sustainability: resource dependency ranking, resource rents vs adjusted net savings" loading="lazy"></div>
+    <article class="story-row">
+      <div class="story-text">
+        <p class="story-tag">5 of 6 · Resource Sustainability</p>
+        <h3>Will the economy's growth last?</h3>
+        <p>This is where SDG 12 comes in. An economy that runs on oil, minerals or forests is exposed to commodity shocks, and a country that spends its natural wealth instead of reinvesting it becomes a riskier place to build a long-term business. The uncomfortable finding: the countries in greatest need are often the most exposed.</p>
+        <ul class="insights">
+          <li><b>Congo DRC</b> has the highest Sustainability Risk Score (81.6), driven by forest and mineral dependence and negative savings. Oil economies follow: UAE (70.0) and Saudi Arabia (60.2).</li>
+          <li>Malaysia, South Africa and Congo DRC show negative adjusted net savings: they are consuming wealth rather than building it.</li>
+          <li><b>Bangladesh</b> is the exception: 29% stunting, resource rents under 1% of GDP and strongly positive savings. High need, low risk.</li>
+        </ul>
+        <p class="next">→ Need and risk pull in different directions. Page 6 brings them together into one plan.</p>
+      </div>
+      <figure class="story-fig">
+        <a href="images/05_resource_sustainability.png" target="_blank" rel="noopener"><img src="images/05_resource_sustainability.png" alt="Resource sustainability: resource dependency ranking, resource rents vs adjusted net savings" loading="lazy"></a>
+        <figcaption>Resource Sustainability</figcaption>
+      </figure>
     </article>
-
-    <article class="page">
-      <p class="tag">6 of 6 · How do we prioritise?</p>
-      <h3>A 2×2 matrix turns the analysis into four market playbooks</h3>
-      <p>Countries are placed by their average child stunting rate (need) and natural resource rents as a share of GDP (dependency). Each quadrant gets its own entry strategy.</p>
-      <div class="shot"><img src="images/06_strategic_matrix.png" alt="Strategic matrix: 2x2 of stunting vs resource rents, with priority ranking table" loading="lazy"></div>
+    <article class="story-row">
+      <div class="story-text">
+        <p class="story-tag">6 of 6 · Strategic Connection</p>
+        <h3>How should Danone prioritise?</h3>
+        <p>The final page puts the two forces on one chart: child stunting (need) against natural resource rents (risk). Every market falls into one of four groups, and each group gets its own entry strategy. The result is a phased plan rather than a single ranking.</p>
+        <ul class="insights">
+          <li><b>Nutrition Focus, first wave:</b> Bangladesh, India, Indonesia, Pakistan, the Philippines and Tanzania. Launch affordable fortified dairy for children under five; India and Pakistan's supply chains allow fast scaling.</li>
+          <li><b>Critical Opportunity, second wave:</b> Congo DRC, Ethiopia and Nigeria. Enter through partnerships with development finance institutions and smallholder dairy cooperatives.</li>
+          <li><b>Sustainable Transition and Premium markets:</b> premium and functional products rather than basic nutrition.</li>
+          <li>Phasing: Nutrition Focus markets in the first three years, Critical Opportunity markets in years four and five, once partnerships and local capacity are in place.</li>
+        </ul>
+      </div>
+      <figure class="story-fig">
+        <a href="images/06_strategic_matrix.png" target="_blank" rel="noopener"><img src="images/06_strategic_matrix.png" alt="Strategic matrix: 2x2 of stunting vs resource rents, with priority ranking table" loading="lazy"></a>
+        <figcaption>Strategic Connection</figcaption>
+      </figure>
     </article>
+    </div>
   </section>
+  <div class="wrap">
 
   <section>
     <h2>The recommendation</h2>
@@ -213,7 +302,6 @@
       <li><b>Country averages hide inequality.</b> India's national stunting rate masks large urban–rural gaps.</li>
       <li><b>The index has a commercial bias.</b> Congo DRC ranks below Tanzania despite higher need, because high resource dependency lowers its score. A composite KPI should be challenged against the "leave no one behind" principle.</li>
       <li><b>The index inputs sit on different scales.</b> The malnutrition index peaks around 17 while the other two inputs run to 100, so the dairy gap and resource components drive most of the spread. The next version would min–max normalise each input before weighting.</li>
-      <li><b>Congo DRC is missing from the published matrix.</b> During validation I found the GDP source held data for the Republic of the Congo instead of the Democratic Republic. The corrected file is in the repository and will be applied in the next dashboard update.</li>
     </ul>
   </section>
 
