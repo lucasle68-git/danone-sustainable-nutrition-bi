@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sustainable Nutrition Market Insight · Lucas Le</title>
+<meta name="description" content="Tableau BI case study: where should a global nutrition company expand to maximise social impact and stay commercially viable? 35 countries, World Bank and FAO data, 6 linked dashboards.">
+<meta property="og:title" content="Sustainable Nutrition Market Insight · Lucas Le">
+<meta property="og:description" content="A 6-dashboard Tableau story on 35 countries that ranks expansion markets by need, market gap and economic sustainability.">
+<meta property="og:image" content="https://lucasle68-git.github.io/danone-sustainable-nutrition-bi/images/01_executive_summary.png">
+<style>
+  :root {
+    --ink: #1F2937; --muted: #5B6472; --accent: #0F7A5A; --navy: #0B3D33;
+    --bg: #F3F6F4; --card: #FFFFFF; --line: #E0E7E3; --risk: #B4400B; --warm: #A16207;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  header { background: var(--navy); color: #fff; padding: 56px 0 48px; }
+  header .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 13px; opacity: .75; margin: 0 0 8px; }
+  header h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.2; margin: 0 0 14px; max-width: 860px; }
+  header p.lead { font-size: 18px; max-width: 780px; margin: 0 0 24px; opacity: .9; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn.primary { background: #fff; color: var(--navy); }
+  .btn.ghost { border: 1px solid rgba(255,255,255,.5); color: #fff; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: -28px auto 0; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+  .stat b { display: block; font-size: 26px; color: var(--accent); line-height: 1.2; }
+  .stat span { color: var(--muted); font-size: 14px; }
+  section { padding: 44px 0 8px; }
+  h2 { font-size: 24px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .answer { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 18px 20px; }
+  .answer p { margin: 0 0 8px; }
+  .answer p:last-child { margin: 0; }
+  .embed { position: relative; width: 100%; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .note { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+  .shot img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+  .page { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+  .page .tag { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0; }
+  .page h3 { font-size: 20px; margin: 4px 0 8px; }
+  .page p { margin: 0 0 14px; }
+  .page.risk h3 { color: var(--risk); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #EAF2EE; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  td b { color: var(--accent); }
+  .scroll { overflow-x: auto; }
+  .pipeline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; padding: 0; list-style: none; }
+  .pipeline li { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 14px; }
+  .pipeline li b { color: var(--accent); }
+  .pipeline .arrow { border: 0; background: none; padding: 0; color: var(--muted); }
+  ul.points { padding-left: 20px; margin: 16px 0 0; }
+  ul.points li { margin-bottom: 8px; }
+  code { background: #EAF2EE; padding: 1px 6px; border-radius: 4px; font-size: 14px; }
+  footer { margin-top: 48px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    header { padding: 40px 0 44px; }
+    .pipeline .arrow { display: none; }
+    .embed { aspect-ratio: 3 / 4; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Portfolio project · Tableau · Highest mark in the cohort</p>
+    <h1>Where should a global nutrition company expand next?</h1>
+    <p class="lead">A Tableau market-intelligence story built on public World Bank and FAO data for 35 countries. It ranks expansion markets by social need, dairy market gap and economic sustainability, using Danone as the case company.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://public.tableau.com/app/profile/lucas.le1261/viz/SustainableNutritionMarketIntelligenceDanoneCaseStudy/1_ExecutiveSummary">Open the interactive dashboard</a>
+      <a class="btn ghost" href="https://github.com/lucasle68-git/danone-sustainable-nutrition-bi">View the code on GitHub</a>
+      <a class="btn ghost" href="https://github.com/lucasle68-git/danone-sustainable-nutrition-bi/blob/main/Danone_BI_Case_Study_Slides.pdf">12-slide summary</a>
+      <a class="btn ghost" href="https://github.com/lucasle68-git/danone-sustainable-nutrition-bi/blob/main/Danone_Sustainable_Nutrition_BI_Report.pdf">Full report</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>35</b><span>countries, 2016–2020 (180 country-year rows)</span></div>
+    <div class="stat"><b>3</b><span>public sources joined, 36 indicators</span></div>
+    <div class="stat"><b>5</b><span>weighted indices, incl. one primary KPI</span></div>
+    <div class="stat"><b>6</b><span>linked dashboards in one story</span></div>
+  </div>
+
+  <section>
+    <h2>The answer</h2>
+    <p class="sub">What the business asked, and what the analysis recommends.</p>
+    <div class="answer">
+      <p><b>Question:</b> Danone needs to grow in emerging markets where child malnutrition is high, without entering economies whose growth depends on running down natural resources.</p>
+      <p><b>Answer:</b> Tanzania (53.6), Senegal (52.9) and Bangladesh (52.5) lead the Sustainable Nutrition Opportunity Index. Six markets with high need and low resource dependency (Bangladesh, India, Indonesia, Pakistan, the Philippines and Tanzania) form the recommended first wave.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Try the dashboard</h2>
+    <p class="sub">Live from Tableau Public. Click any country to filter, and use the tabs to move through the story.</p>
+    <div class="embed">
+      <iframe src="https://public.tableau.com/views/SustainableNutritionMarketIntelligenceDanoneCaseStudy/1_ExecutiveSummary?:showVizHome=no&:embed=true&:tabs=yes&:toolbar=yes" title="Sustainable Nutrition Market Intelligence dashboard on Tableau Public" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <p class="note">Not loading? <a href="https://public.tableau.com/app/profile/lucas.le1261/viz/SustainableNutritionMarketIntelligenceDanoneCaseStudy/1_ExecutiveSummary">Open it on Tableau Public</a>.</p>
+  </section>
+
+  <section>
+    <h2>Six dashboards, one argument</h2>
+    <p class="sub">The story moves from <i>where to look</i>, to <i>why these markets</i>, to <i>how to prioritise</i>.</p>
+
+    <article class="page">
+      <p class="tag">1 of 6 · Where should we look?</p>
+      <h3>Tanzania, Senegal and Bangladesh top the Opportunity Index</h3>
+      <p>The executive summary maps the primary KPI across all 35 countries, with KPI cards for the two SDG goals and the top 10 markets ranked.</p>
+      <div class="shot"><img src="images/01_executive_summary.png" alt="Executive summary: Opportunity Index map, KPI cards and top 10 markets" loading="lazy"></div>
+    </article>
+
+    <article class="page risk">
+      <p class="tag">2 of 6 · How severe is the need?</p>
+      <h3>Where hunger is worst, it is still getting worse</h3>
+      <p>Undernourishment in Congo DRC rose from 39.9% to 41.7% between 2016 and 2019. Boys are more often stunted in most countries (Nigeria +6.3 pp, Ethiopia +6.2 pp), but Vietnam and Malaysia show the reverse, which points to cultural rather than biological drivers.</p>
+      <div class="shot"><img src="images/02_nutrition_crisis.png" alt="Nutrition crisis: malnutrition ranking, undernourishment trend, gender gap in stunting, GDP vs stunting" loading="lazy"></div>
+    </article>
+
+    <article class="page">
+      <p class="tag">3 of 6 · How big is the market gap?</p>
+      <h3>Supply is not the problem everywhere: the distribution paradox</h3>
+      <p>Pakistan and Colombia each consume over 100 kg of dairy per person per year, yet 38% of Pakistan's under-fives are stunted. Where supply already exists, the gap is distribution and fortification, not production, which changes the entry strategy.</p>
+      <div class="shot"><img src="images/03_dairy_protein.png" alt="Dairy and protein gaps: consumption map, production vs consumption, opportunity sizing" loading="lazy"></div>
+    </article>
+
+    <article class="page">
+      <p class="tag">4 of 6 · Can supply chains support entry?</p>
+      <h3>Farm productivity alone should not decide where to go</h3>
+      <p>Turkey has only moderate agricultural productivity but child stunting of 6%, helped by social assistance programmes. Agricultural capacity is a supporting factor, not a selection rule.</p>
+      <div class="shot"><img src="images/04_agricultural_capacity.png" alt="Agricultural capacity: cereal yield vs value added per worker" loading="lazy"></div>
+    </article>
+
+    <article class="page">
+      <p class="tag">5 of 6 · Is the economy's growth sustainable?</p>
+      <h3>The markets in greatest need are also the most resource-dependent</h3>
+      <p>Congo DRC, Ethiopia and Nigeria carry both the highest need and the highest resource dependency. Bangladesh stands out: 29% stunting, resource rents under 1% of GDP and strongly positive adjusted net savings.</p>
+      <div class="shot"><img src="images/05_resource_sustainability.png" alt="Resource sustainability: resource dependency ranking, resource rents vs adjusted net savings" loading="lazy"></div>
+    </article>
+
+    <article class="page">
+      <p class="tag">6 of 6 · How do we prioritise?</p>
+      <h3>A 2×2 matrix turns the analysis into four market playbooks</h3>
+      <p>Countries are placed by their average child stunting rate (need) and natural resource rents as a share of GDP (dependency). Each quadrant gets its own entry strategy.</p>
+      <div class="shot"><img src="images/06_strategic_matrix.png" alt="Strategic matrix: 2x2 of stunting vs resource rents, with priority ranking table" loading="lazy"></div>
+    </article>
+  </section>
+
+  <section>
+    <h2>The recommendation</h2>
+    <p class="sub">Enter Nutrition Focus markets first, then Critical Opportunity markets once partnerships and local capacity are in place.</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Quadrant</th><th>Rule</th><th>Markets</th><th>Playbook</th></tr></thead>
+      <tbody>
+        <tr><td><b>Nutrition Focus</b></td><td>Stunting ≥ 25%, rents &lt; 6%</td><td>Bangladesh, India, Indonesia, Pakistan, Philippines, Tanzania</td><td>Affordable fortified products through existing supply chains (first wave)</td></tr>
+        <tr><td><b>Critical Opportunity</b></td><td>Stunting ≥ 25%, rents ≥ 6%</td><td>Congo DRC, Ethiopia, Nigeria</td><td>Partnership-led entry with development finance and cooperatives (second wave)</td></tr>
+        <tr><td><b>Sustainable Transition</b></td><td>Stunting &lt; 25%, rents ≥ 2%</td><td>Colombia, Malaysia, Mexico, Morocco, Peru, Senegal, South Africa, Vietnam</td><td>Targeted nutrition products while monitoring economic diversification</td></tr>
+        <tr><td><b>Premium Markets</b></td><td>Stunting &lt; 25%, rents &lt; 2%</td><td>China, Germany, Thailand, Turkey, United States</td><td>Premium and functional products</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">The index and the matrix answer different questions. Senegal ranks second on the index because of its large dairy gap, but sits in Sustainable Transition because its stunting rate (about 18%) is below the 25% need threshold. 13 countries, mostly high-income, have no stunting survey for 2016–2020, so they appear in the other dashboards but not in the matrix.</p>
+  </section>
+
+  <section>
+    <h2>How it was built</h2>
+    <p class="sub">Three public sources, one data model, five documented formulas.</p>
+    <ul class="pipeline">
+      <li><b>World Bank SDG</b> 29 indicators</li><li class="arrow">+</li>
+      <li><b>FAO Food Balances</b> 4 indicators</li><li class="arrow">+</li>
+      <li><b>World Bank WDI</b> 3 indicators</li><li class="arrow">→</li>
+      <li><b>Reshape</b> wide↔long</li><li class="arrow">→</li>
+      <li><b>Harmonise</b> 7 country names</li><li class="arrow">→</li>
+      <li><b>Tableau relationship</b> Country + ISO3 + Year</li><li class="arrow">→</li>
+      <li><b>5 indices</b> with LOD scaling</li><li class="arrow">→</li>
+      <li><b>6-dashboard story</b></li>
+    </ul>
+
+    <div class="scroll" style="margin-top:22px">
+    <table>
+      <thead><tr><th>Index</th><th>Measures</th><th>Built from</th></tr></thead>
+      <tbody>
+        <tr><td><b>Malnutrition Severity Index</b></td><td>Severity of the nutrition crisis</td><td>Undernourishment 30%, stunting 25%, severe food insecurity 20%, severe wasting 15%, anaemia in women 10%</td></tr>
+        <tr><td><b>Dairy Consumption Gap</b></td><td>Market headroom (0–100)</td><td>Milk consumption banded from ≥ 200 kg (0) to &lt; 50 kg (100)</td></tr>
+        <tr><td><b>Resource Dependency Risk</b></td><td>Exposure to extractive-economy risk</td><td>Resource rents 60%, inverted adjusted net savings 40%</td></tr>
+        <tr><td><b>Agricultural Productivity Index</b></td><td>Supply-chain readiness (0–100)</td><td>Cereal yield 50%, value added per worker 50%, each scaled to the maximum with <code>{MAX(…)}</code></td></tr>
+        <tr><td><b>Sustainable Nutrition Opportunity Index</b></td><td>Primary KPI: where to expand first</td><td>Malnutrition 45% + dairy gap 30% + (100 − resource risk) 25%</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="points">
+      <li><b>A relationship, not an inner join:</b> joining on Country Name, ISO3 and Year in Tableau kept all 35 countries. A pre-merged inner join would have cut coverage to about 25.</li>
+      <li><b>Every country stays scoreable:</b> a missing indicator contributes 0, and missing milk consumption a neutral 50. Because this can understate need where surveys are missing, completeness is reported next to every result.</li>
+      <li><b>Data quality stated up front:</b> overall completeness is 55.8% (SDG 12: 96%, FAO dairy: 92%, SDG 2 nutrition surveys: about 40%). The dashboard is a strategic screening tool, not an operational plan.</li>
+      <li><b>Every formula is documented</b> with its weights and the reasoning behind them in <a href="https://github.com/lucasle68-git/danone-sustainable-nutrition-bi/blob/main/docs/calculated_fields.md">calculated_fields.md</a>, and every column in the <a href="https://github.com/lucasle68-git/danone-sustainable-nutrition-bi/blob/main/data/data_dictionary.md">data dictionary</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Limitations and next steps</h2>
+    <ul class="points">
+      <li><b>Country averages hide inequality.</b> India's national stunting rate masks large urban–rural gaps.</li>
+      <li><b>The index has a commercial bias.</b> Congo DRC ranks below Tanzania despite higher need, because high resource dependency lowers its score. A composite KPI should be challenged against the "leave no one behind" principle.</li>
+      <li><b>The index inputs sit on different scales.</b> The malnutrition index peaks around 17 while the other two inputs run to 100, so the dairy gap and resource components drive most of the spread. The next version would min–max normalise each input before weighting.</li>
+      <li><b>Congo DRC is missing from the published matrix.</b> During validation I found the GDP source held data for the Republic of the Congo instead of the Democratic Republic. The corrected file is in the repository and will be applied in the next dashboard update.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Lucas Le · <a href="https://lucasle68-git.github.io/">Portfolio</a> · <a href="https://www.linkedin.com/in/lucasle68/">LinkedIn</a> · <a href="https://github.com/lucasle68-git">GitHub</a><br>
+    Built for the MSc Business Intelligence Practice module, Adam Smith Business School, University of Glasgow. Methodology, indices, dashboard design and recommendations are my own work.<br>
+    Data used under the World Bank Open Data licence and FAO data policy. Danone is referenced as a public case; no company data was used and the project is not affiliated with Danone.
+  </footer>
+</div>
+</body>
+</html>
