@@ -7,7 +7,7 @@
 ![Scope](https://img.shields.io/badge/Scope-35%20countries%20×%205%20years-555)
 ![SDGs](https://img.shields.io/badge/Aligned-SDG%202%20%26%20SDG%2012-009B48)
 
-**[▶ Open the interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/lucas.le1261/viz/SustainableNutritionMarketIntelligenceDanoneCaseStudy/1_ExecutiveSummary)** · **[View the 12-slide summary (PDF)](./Danone_BI_Case_Study_Slides.pdf)**
+**[◆ Project page](https://lucasle68-git.github.io/danone-sustainable-nutrition-bi/)** · **[▶ Interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/lucas.le1261/viz/SustainableNutritionMarketIntelligenceDanoneCaseStudy/1_ExecutiveSummary)** · **[View the 12-slide summary (PDF)](./Danone_BI_Case_Study_Slides.pdf)**
 
 ![Executive Summary dashboard](./assets/01_executive_summary.png)
 
